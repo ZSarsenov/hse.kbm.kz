@@ -2188,6 +2188,12 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
         }
 
         doc.render(context)
+
+        # Добавляем в электрический наряд таблицу анализа рисков и чек-листы,
+        # как это уже сделано для нарядов повышенной опасности.
+        self._append_risk_table_to_docx(doc, permit)
+        self._append_checklists_to_docx(doc, permit)
+
         return doc
 
     def _convert_docx_to_pdf(self, docx_bytes):

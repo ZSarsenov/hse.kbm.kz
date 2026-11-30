@@ -12,6 +12,7 @@ import { ApprovalTracker } from '../components/ApprovalTracker';
 import { FileCheck, ClipboardList } from 'lucide-react';
 import { WellMap } from '../components/WellMap';
 import ChecklistSection, { ChecklistData } from '../components/ChecklistSection';
+import { ELECTRICAL_CHECKLIST_TABLES } from '../data/electricalChecklistData';
 import { SignaturePadModal, getSignatureUrl } from '../components/SignaturePadModal';
 import { IsolationMatrixForm } from '../components/IsolationMatrixForm';
 import { EgovQrSignButton } from '../components/EgovQrSignButton';
@@ -1434,7 +1435,12 @@ export const PermitDetail: React.FC<PermitDetailProps> = ({ permit, onBack, onEd
                    <h3 className="text-lg font-bold text-slate-800">{t('electrical.cardContent.riskChecklist')}</h3>
                 </div>
                 {data.checklist && Object.keys(data.checklist).length > 0 ? (
-                  <ChecklistSection checklist={data.checklist as ChecklistData} onChange={() => {}} readOnly={true} />
+                   <ChecklistSection
+                     checklist={data.checklist as ChecklistData}
+                     onChange={() => {}}
+                     readOnly={true}
+                     tables={ELECTRICAL_CHECKLIST_TABLES}
+                   />
                 ) : (
                    <div className="text-center py-10 text-gray-400 bg-gray-50 rounded-lg border border-dashed border-gray-200">{t('electrical.cardContent.checklistEmpty')}</div>
                 )}
