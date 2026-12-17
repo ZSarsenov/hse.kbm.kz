@@ -1145,16 +1145,16 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'], url_path='add_lab_technician')
     def add_lab_technician(self, request, pk=None):
-        """Добавление лаборанта ЦНИПР. Только Допускающий до своей подписи."""
+        """Добавление лаборанта ЦНИПР. Допускающий может добавить его до закрытия наряда."""
         permit = self.get_object()
-        if permit.status != 'PENDING_APPROVAL':
-            return Response({'error': 'Добавить лаборанта можно только на этапе согласования.'}, status=400)
+        if permit.status not in ('PENDING_APPROVAL', 'APPROVED', 'RENEWED'):
+            return Response({'error': 'Добавить лаборанта можно только до закрытия наряда.'}, status=400)
 
         admitting_step = permit.approval_steps.filter(
-            role='ADMITTING', approver=request.user, status='PENDING'
+            role='ADMITTING', approver=request.user, status__in=('PENDING', 'APPROVED')
         ).first()
         if not admitting_step and not getattr(request.user, 'is_admin', False):
-            return Response({'error': 'Только Допускающий может добавить лаборанта (до своей подписи).'}, status=403)
+            return Response({'error': 'Только Допускающий может добавить лаборанта.'}, status=403)
 
         name = (request.data.get('name') or '').strip()
         if not name:
@@ -1181,14 +1181,14 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
     def lab_technician_sign(self, request, pk=None):
         """Графическая подпись лаборанта ЦНИПР. Открывает Допускающий."""
         permit = self.get_object()
-        if permit.status != 'PENDING_APPROVAL':
-            return Response({'error': 'Подпись лаборанта доступна только на этапе согласования.'}, status=400)
+        if permit.status not in ('PENDING_APPROVAL', 'APPROVED', 'RENEWED'):
+            return Response({'error': 'Подпись лаборанта доступна до закрытия наряда.'}, status=400)
 
         admitting_step = permit.approval_steps.filter(
-            role='ADMITTING', approver=request.user, status='PENDING'
+            role='ADMITTING', approver=request.user, status__in=('PENDING', 'APPROVED')
         ).first()
         if not admitting_step and not getattr(request.user, 'is_admin', False):
-            return Response({'error': 'Только Допускающий может дать подписать лаборанту (до своей подписи).'}, status=403)
+            return Response({'error': 'Только Допускающий может подписать данные лаборанта.'}, status=403)
 
         tech_index = request.data.get('index')
         if tech_index is None:

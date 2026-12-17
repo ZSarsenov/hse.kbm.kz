@@ -428,9 +428,9 @@ export const PermitDetail: React.FC<PermitDetailProps> = ({ permit, onBack, onEd
     (admitApprovedStep && String(admitApprovedStep.approver_id) === currentUserId)
   );
 
-  // Кто может управлять лаборантами: Допускающий (до своей подписи, статус PENDING_APPROVAL)
-  const isAdmittingCanManageLab = !!(permit.status === 'PENDING_APPROVAL' &&
-    steps.some((s: any) => s.role === 'ADMITTING' && String(s.approver_id) === currentUserId && s.status === 'PENDING')
+  // Кто может управлять лаборантами: Допускающий до закрытия наряда
+  const isAdmittingCanManageLab = !!(['PENDING_APPROVAL', 'APPROVED', 'RENEWED'].includes(permit.status) &&
+    steps.some((s: any) => s.role === 'ADMITTING' && String(s.approver_id) === currentUserId && ['PENDING', 'APPROVED'].includes(s.status))
   );
 
   // Кнопка "Закрыть наряд" — Производитель работ (шаг 1)
