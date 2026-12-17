@@ -1592,7 +1592,7 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
     def _get_rendered_doc(self, permit, qr_url):
         """Собирает и рендерит DOCX по наряду, возвращает DocxTemplate или None."""
         from django.conf import settings
-        from docxtpl import DocxTemplate, InlineImage
+        from docform import DocxTemplate, InlineImage
         from docx.shared import Mm
         import os
         import qrcode
@@ -1850,7 +1850,7 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
     # ============================================================
     def _sig_value(self, doc, path, height_mm=8):
         """Значение для плейсхолдера подписи: PNG — картинка, XML — отметка «Подписано (ЭЦП)»."""
-        from docxtpl import InlineImage
+        from docform import InlineImage
         from docx.shared import Mm
         from io import BytesIO
         if not path:
@@ -1880,7 +1880,7 @@ class WorkPermitViewSet(viewsets.ModelViewSet):
     def _get_rendered_doc_electrical(self, permit, qr_url):
         """Собирает DOCX электро-наряда по отдельному шаблону. Возвращает DocxTemplate или None."""
         from django.conf import settings
-        from docxtpl import DocxTemplate, InlineImage
+        from docform import DocxTemplate, InlineImage
         from docx.shared import Mm
         import qrcode
         from io import BytesIO

@@ -13,7 +13,7 @@ django-fsm==3.0.1
 django-import-export==4.3.14
 djangorestframework==3.16.1
 djangorestframework_simplejwt==5.5.1
-docxtpl==0.20.2
+docform==1.1.0
 et_xmlfile==2.0.0
 h11==0.16.0
 httpcore==1.0.9

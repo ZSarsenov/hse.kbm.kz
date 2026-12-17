@@ -108,7 +108,7 @@ print(f"\nSaved: {DST} ({os.path.getsize(DST)} bytes)")
 # ========== 7. Verify with docxtpl ==========
 import sys
 sys.path.insert(0, '.venv/Lib/site-packages')
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 
 d = DocxTemplate(DST)
 ctx = {
